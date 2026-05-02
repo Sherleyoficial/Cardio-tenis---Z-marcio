@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CardioTênis™ — Relatório de Análise de Jogo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F8F7F4;--bg2:#F1F4F2;--card:#FFFFFF;--ink:#20242A;--ink2:#303741;
+  --muted:#697280;--soft:#98A2B3;--line:#E6E4DF;--line2:#EEF0EA;
+  --teal:#007C78;--teal2:#0A8F86;--tealDark:#075E56;--tealSoft:#E5F5F2;
+  --mag:#C0265C;--mag2:#D44472;--magSoft:#FBE8F0;
+  --green:#11845B;--greenSoft:#EAF8F0;
+  --amber:#B7791F;--amberSoft:#FFF5DA;
+  --red:#C2413A;--redSoft:#FDECEC;
+  --shadow:0 20px 70px rgba(16,24,40,.10);--r:24px;--r2:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{min-height:100vh;font-family:"Manrope","DM Sans",system-ui,sans-serif;color:var(--ink);
+  background:radial-gradient(circle at 5% 15%,rgba(0,124,120,.11),transparent 28%),
+             radial-gradient(circle at 92% 5%,rgba(192,38,92,.10),transparent 26%),
+             linear-gradient(135deg,#fff 0%,var(--bg) 52%,#F4F9F7 100%);
+  line-height:1.5;-webkit-font-smoothing:antialiased}
+.page{max-width:1180px;margin:0 auto;padding:28px 22px 56px}
+.bg-mark{position:fixed;inset:0;pointer-events:none;opacity:.65;overflow:hidden;z-index:-1}
+.bg-mark:before{content:"";position:absolute;top:42px;left:-80px;width:260px;height:260px;border:1px solid rgba(0,124,120,.23);border-radius:50%}
+.bg-mark:after{content:"";position:absolute;right:-140px;bottom:-120px;width:360px;height:360px;border:1px solid rgba(192,38,92,.18);border-radius:50%}
+
+/* BRAND */
+.brand{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0 30px}
+.sf-symbol{width:64px;height:48px;display:grid;place-items:center;position:relative}
+.sf-symbol span{font-size:28px;line-height:1;letter-spacing:-3px;font-weight:800;
+  background:linear-gradient(110deg,var(--teal),var(--teal2) 48%,var(--mag) 52%,var(--mag2));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sf-symbol:after{content:"";position:absolute;width:58px;height:58px;border-radius:50%;
+  border:1.5px solid rgba(0,124,120,.25);border-left-color:rgba(192,38,92,.45);transform:rotate(-18deg)}
+.brand-name{font-size:22px;font-weight:800;letter-spacing:8px;color:var(--tealDark);text-transform:uppercase}
+.brand-sub{margin-top:2px;font-size:11px;font-weight:800;letter-spacing:6px;color:var(--mag);text-transform:uppercase;text-align:center}
+.brand-tag{margin-top:2px;font-size:10px;font-weight:700;letter-spacing:3px;color:var(--soft);text-transform:uppercase;text-align:center}
+
+/* HERO */
+.hero{min-height:640px;display:grid;grid-template-columns:.95fr 1.05fr;align-items:center;gap:42px;padding:24px 0 34px}
+.hero-copy{padding-left:8px}
+.kicker{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid rgba(0,124,120,.14);
+  background:rgba(255,255,255,.72);border-radius:999px;color:var(--tealDark);font-size:12px;font-weight:800;
+  letter-spacing:1.8px;text-transform:uppercase;box-shadow:0 10px 30px rgba(16,24,40,.04)}
+.kicker i{width:8px;height:8px;border-radius:50%;background:linear-gradient(90deg,var(--teal),var(--mag));display:block}
+.hero h1{margin-top:28px;font-size:clamp(44px,6vw,78px);line-height:.94;letter-spacing:-4px;font-weight:800;color:var(--ink)}
+.hero h1 .teal{color:var(--teal)}.hero h1 .mag{color:var(--mag)}
+.hero .sub{max-width:480px;margin-top:30px;font-size:clamp(16px,1.8vw,22px);line-height:1.35;color:var(--ink2);font-weight:500}
+.hero .sub strong{color:var(--teal);font-weight:800}
+.feature-stack{margin-top:44px;display:grid;gap:22px}
+.feature{display:grid;grid-template-columns:58px 1fr;align-items:center;gap:16px}
+.icon{width:58px;height:58px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;color:var(--teal);background:rgba(255,255,255,.72)}
+.icon svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.feature:nth-child(2) .icon{color:var(--mag)}
+.feature:nth-child(3) .icon{color:var(--amber)}
+.feature-title{font-size:17px;color:var(--tealDark);font-weight:800;line-height:1.15}
+.feature:nth-child(2) .feature-title{color:var(--mag)}
+.feature:nth-child(3) .feature-title{color:var(--amber)}
+.feature-text{color:var(--muted);font-size:15px;line-height:1.3}
+
+/* DEVICE MOCKUP */
+.device-wrap{display:flex;justify-content:center;align-items:center}
+.device{width:min(100%,520px);border:14px solid #22272E;border-radius:34px;background:#22272E;box-shadow:var(--shadow);transform:rotate(-2deg)}
+.screen{border-radius:22px;overflow:hidden;background:#FDFDFC;min-height:540px;border:1px solid rgba(255,255,255,.7)}
+.screen-head{padding:22px;background:radial-gradient(circle at 92% 10%,rgba(192,38,92,.13),transparent 26%),linear-gradient(135deg,#FFFFFF 0%,#F6FBFA 100%);border-bottom:1px solid var(--line2)}
+.screen-user{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.user-meta small{display:block;color:var(--soft);font-weight:800;letter-spacing:.7px;text-transform:uppercase;font-size:10px}
+.user-meta h2{margin-top:4px;color:var(--ink);font-size:20px;letter-spacing:-.5px;line-height:1.1}
+.status-pill{display:flex;align-items:center;gap:8px;color:var(--amber);background:var(--amberSoft);border:1px solid rgba(183,121,31,.2);padding:8px 12px;border-radius:999px;white-space:nowrap;font-size:11px;font-weight:800}
+.status-pill span{width:8px;height:8px;background:var(--amber);border-radius:50%}
+.metric-row{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mini-card{padding:14px 12px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 8px 20px rgba(16,24,40,.045)}
+.mini-label{font-size:10px;color:var(--muted);font-weight:800;margin-bottom:6px}
+.mini-val{font-size:22px;font-weight:800;letter-spacing:-1px;color:var(--red)}
+.mini-val.amber{color:var(--amber)}.mini-val.teal{color:var(--teal)}
+.mini-sub{font-size:10px;color:var(--soft);font-weight:700}
+.screen-body{padding:18px 22px 22px}
+.victory{background:linear-gradient(135deg,var(--tealDark),#087C73);color:#fff;border-radius:20px;padding:16px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 12px 30px rgba(7,94,86,.16)}
+.victory-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.13);flex:none}
+.victory h3{font-size:16px;line-height:1.2}
+.victory p{margin-top:4px;font-size:11px;color:rgba(255,255,255,.74)}
+.body-grid{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.zone-mini{border:1px solid var(--line);border-radius:18px;padding:14px;background:#fff}
+.zone-mini h4{font-size:12px;color:var(--ink);margin-bottom:10px;font-weight:800}
+.zone-bar{display:flex;flex-direction:column;gap:5px}
+.zbar{display:flex;align-items:center;gap:8px;font-size:10px;color:var(--muted)}
+.zbar-fill{height:6px;border-radius:99px;flex-shrink:0}
+.risk{border:1px solid rgba(0,124,120,.10);border-radius:18px;padding:14px;background:linear-gradient(135deg,var(--amber),#9A6418);color:#fff}
+.risk h4{color:rgba(255,255,255,.8);font-size:12px;font-weight:800;margin-bottom:6px}
+.risk .risk-big{font-size:24px;font-weight:800;margin:2px 0 8px}
+.risk p{font-size:11px;color:rgba(255,255,255,.74)}
+.recent{margin-top:12px;border:1px solid var(--line);border-radius:18px;padding:14px;background:#fff}
+.recent h4{font-size:12px;color:var(--ink);margin-bottom:10px;font-weight:800}
+.recent-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.recent-card{border:1px solid var(--line2);border-radius:12px;padding:10px 8px;text-align:center;background:#fff}
+.recent-card b{display:block;font-size:16px;font-weight:800}
+.recent-card span{font-size:9px;color:var(--muted);font-weight:700}
+
+.hero-bottom{margin-top:16px;text-align:center;font-size:12px;letter-spacing:8px;color:var(--tealDark);font-weight:800;text-transform:uppercase}
+.hero-line{height:1px;max-width:720px;margin:22px auto 0;background:linear-gradient(90deg,transparent,rgba(0,124,120,.45),transparent)}
+.tagline{margin-top:16px;text-align:center;color:var(--muted);letter-spacing:2px;font-size:13px}
+.tagline strong{color:var(--teal)}
+
+/* NAV */
+.sticky-nav{position:sticky;top:0;z-index:20;margin:18px auto 0;max-width:1000px;display:flex;justify-content:center;gap:6px;padding:8px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.78);backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(16,24,40,.05)}
+.tab{border:0;background:transparent;padding:11px 16px;border-radius:999px;color:var(--muted);font-size:12px;font-weight:800;cursor:pointer;transition:.18s;white-space:nowrap}
+.tab.active{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;box-shadow:0 9px 24px rgba(0,124,120,.18)}
+
+/* SECTIONS */
+.section{margin-top:28px;display:none}.section.active{display:block}
+.section-title{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:18px}
+.section-title h2{font-size:26px;letter-spacing:-.9px;font-weight:800}
+.section-title p{color:var(--muted);max-width:420px;font-size:14px}
+
+/* GRIDS & CARDS */
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:rgba(255,255,255,.84);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:0 8px 24px rgba(16,24,40,.045)}
+.card-label{color:var(--soft);font-size:11px;letter-spacing:1.4px;font-weight:800;text-transform:uppercase}
+.card-value{margin-top:10px;font-size:34px;line-height:1;letter-spacing:-1.5px;font-weight:800}
+.card-value.green{color:var(--green)}.card-value.teal{color:var(--teal)}.card-value.mag{color:var(--mag)}.card-value.amber{color:var(--amber)}.card-value.red{color:var(--red)}
+.card-text{margin-top:10px;color:var(--muted);font-size:13px;line-height:1.5}
+.badge{margin-top:14px;display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800}
+.badge.green{background:var(--greenSoft);color:var(--green);border:1px solid rgba(17,132,91,.13)}
+.badge.teal{background:var(--tealSoft);color:var(--tealDark);border:1px solid rgba(0,124,120,.14)}
+.badge.amber{background:var(--amberSoft);color:var(--amber);border:1px solid rgba(183,121,31,.14)}
+.badge.mag{background:var(--magSoft);color:var(--mag);border:1px solid rgba(192,38,92,.14)}
+.badge.red{background:var(--redSoft);color:var(--red);border:1px solid rgba(194,65,58,.14)}
+
+/* HIGHLIGHT */
+.highlight{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:16px}
+.big-win h3{font-size:22px;letter-spacing:-.5px;margin-top:10px;line-height:1.2;font-weight:800}
+.big-win h3 span{color:var(--teal)}.big-win p{margin-top:10px;color:var(--muted);font-size:14px;line-height:1.55}
+
+/* SEMAFORO */
+.semaforo{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0}
+.sem-item{border-radius:18px;padding:16px 10px;text-align:center;border:1px solid var(--line);background:#fff}
+.sem-dot{width:14px;height:14px;border-radius:50%;margin:0 auto 8px}
+.sem-label{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.sem-val{font-size:13px;font-weight:800;line-height:1.2}
+.sem-item.green .sem-dot{background:var(--green)}.sem-item.green .sem-val{color:var(--green)}
+.sem-item.amber .sem-dot{background:var(--amber)}.sem-item.amber .sem-val{color:var(--amber)}
+.sem-item.red .sem-dot{background:var(--red)}.sem-item.red .sem-val{color:var(--red)}
+.sem-item.teal .sem-dot{background:var(--teal)}.sem-item.teal .sem-val{color:var(--teal)}
+
+/* JOURNEY */
+.journey{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:10px;text-align:center}
+.step{border-radius:18px;padding:16px 12px}
+.step.red{background:var(--redSoft)}.step.amber{background:var(--amberSoft)}.step.green{background:var(--greenSoft)}.step.teal{background:var(--tealSoft)}
+.step b{display:block;font-size:20px;letter-spacing:-.5px;font-weight:800}
+.step.red b{color:var(--red)}.step.amber b{color:var(--amber)}.step.green b{color:var(--green)}.step.teal b{color:var(--teal)}
+.step small{display:block;font-size:11px;color:var(--soft);font-weight:700;margin-top:2px}
+.step span{display:block;font-size:11px;font-weight:800;margin-top:6px}
+.step.red span{color:var(--red)}.step.amber span{color:var(--amber)}.step.green span{color:var(--green)}.step.teal span{color:var(--teal)}
+.arrow{font-size:20px;color:var(--soft)}
+
+/* COMPARE CARDS */
+.compare{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.compare-card{border-radius:var(--r2);padding:22px;border:1px solid var(--line);background:#fff}
+.compare-card h3{font-size:14px;font-weight:800;margin-bottom:14px}
+.compare-card.amber h3{color:var(--amber)}.compare-card.teal h3{color:var(--teal)}.compare-card.red h3{color:var(--red)}.compare-card.green h3{color:var(--green)}
+.comp-row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line2);color:var(--muted);font-size:13px}
+.comp-row:last-child{border-bottom:0}.comp-row b{color:var(--ink);font-size:14px;font-weight:800}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:34px}
+.timeline:before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:3px;border-radius:99px;background:linear-gradient(var(--amber),var(--teal),var(--green))}
+.titem{position:relative;margin-bottom:22px}.titem:last-child{margin-bottom:0}
+.tdot{position:absolute;left:-32px;top:8px;width:22px;height:22px;background:#fff;border:4px solid var(--teal);border-radius:50%}
+.titem.amber .tdot{border-color:var(--amber)}.titem.teal .tdot{border-color:var(--teal)}.titem.green .tdot{border-color:var(--green)}.titem.red .tdot{border-color:var(--red)}
+.tcontent h3{font-size:18px;letter-spacing:-.4px;font-weight:800}
+.tcontent .date{font-size:11px;color:var(--soft);font-weight:800;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:4px}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:800;color:var(--muted)}
+.note{padding:14px;border-radius:16px;color:var(--muted);line-height:1.55;font-size:13px;margin-top:8px}
+.note.amber{background:var(--amberSoft)}.note.teal{background:var(--tealSoft)}.note.green{background:var(--greenSoft)}.note.red{background:var(--redSoft)}
+
+/* WIN LIST */
+.win-list{display:grid;gap:12px}
+.win{display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:16px;padding:18px;border:1px solid var(--line);border-radius:22px;background:#fff}
+.win-ico{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;color:var(--teal);background:var(--tealSoft)}
+.win-ico.mag{color:var(--mag);background:var(--magSoft)}
+.win-ico.amber{color:var(--amber);background:var(--amberSoft)}
+.win-ico.red{color:var(--red);background:var(--redSoft)}
+.win-ico.green{color:var(--green);background:var(--greenSoft)}
+.win-ico svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.win h3{font-size:16px;letter-spacing:-.3px;font-weight:800}.win p{font-size:13px;color:var(--muted);margin-top:2px;line-height:1.4}
+.win b{color:var(--teal);font-size:22px;letter-spacing:-1px;white-space:nowrap;font-weight:800}
+.win b.red{color:var(--red)}.win b.amber{color:var(--amber)}.win b.green{color:var(--green)}
+
+/* ZONE TABLE */
+.zone-table{width:100%;border-collapse:collapse;border-radius:18px;overflow:hidden;font-size:13px}
+.zone-table th{background:var(--ink);color:#fff;padding:12px 16px;text-align:left;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:800}
+.zone-table td{padding:11px 16px;border-bottom:1px solid var(--line2)}
+.zone-table tr:last-child td{border-bottom:0}
+.zone-table tr:nth-child(even) td{background:var(--bg)}
+.zone-tag{display:inline-flex;align-items:center;gap:6px;font-weight:800}
+.zdot{width:10px;height:10px;border-radius:50%;display:inline-block;flex-shrink:0}
+
+/* ALERT BOXES */
+.alert{border-radius:18px;padding:18px 20px;margin:12px 0;border-left:5px solid}
+.alert.red{background:var(--redSoft);border-color:var(--red)}
+.alert.amber{background:var(--amberSoft);border-color:var(--amber)}
+.alert.green{background:var(--greenSoft);border-color:var(--green)}
+.alert.teal{background:var(--tealSoft);border-color:var(--teal)}
+.alert.mag{background:var(--magSoft);border-color:var(--mag)}
+.alert-label{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}
+.alert.red .alert-label{color:var(--red)}.alert.amber .alert-label{color:var(--amber)}.alert.green .alert-label{color:var(--green)}.alert.teal .alert-label{color:var(--teal)}.alert.mag .alert-label{color:var(--mag)}
+.alert p{font-size:13px;color:var(--ink2);line-height:1.6}
+
+/* DEVICE TABLE */
+.dev-table{width:100%;border-collapse:collapse;font-size:13px;border-radius:18px;overflow:hidden}
+.dev-table th{background:var(--ink);color:#fff;padding:12px 14px;text-align:left;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:800}
+.dev-table td{padding:11px 14px;border-bottom:1px solid var(--line2);vertical-align:top}
+.dev-table tr:last-child td{border-bottom:0}
+.dev-table tr:nth-child(even) td{background:var(--bg)}
+.dev-table .best td{background:#E5F5F2;font-weight:700}
+
+/* PLANO DE ACAO */
+.plano-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:16px 0}
+.plano-dia{border-radius:16px;padding:14px 8px;text-align:center;border:1px solid var(--line);background:#fff}
+.plano-dia.hoje{background:linear-gradient(135deg,var(--tealDark),var(--teal2));border-color:var(--teal)}
+.plano-dia.hoje .dia-num{color:rgba(255,255,255,.7)}.plano-dia.hoje .dia-label{color:#fff}.plano-dia.hoje .dia-acao{color:rgba(255,255,255,.85)}
+.dia-num{font-size:10px;font-weight:800;letter-spacing:1px;color:var(--soft);text-transform:uppercase;margin-bottom:4px}
+.dia-label{font-size:18px;font-weight:800;color:var(--teal);margin-bottom:6px}
+.plano-dia.hoje .dia-label{color:rgba(255,255,255,.9)}
+.dia-acao{font-size:10px;color:var(--muted);line-height:1.4;font-weight:600}
+
+/* INTERPRETAR */
+.interpretar-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+.int-card{border-radius:18px;padding:20px;border:1px solid var(--line);background:#fff;display:flex;gap:14px;align-items:flex-start}
+.int-num{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;font-size:16px;font-weight:800;display:grid;place-items:center;flex-shrink:0}
+.int-card h4{font-size:14px;font-weight:800;color:var(--ink);margin-bottom:4px}
+.int-card p{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* FOOTER */
+.footer{margin-top:40px;padding:32px 0 4px;text-align:center;color:var(--muted)}
+.footer b{color:var(--tealDark)}
+.footer-line{width:min(720px,88%);height:1px;background:linear-gradient(90deg,transparent,rgba(0,124,120,.34),rgba(192,38,92,.30),transparent);margin:0 auto 20px}
+.footer small{font-size:11px;letter-spacing:1px;color:var(--soft)}
+.refs{font-size:11px;color:var(--soft);line-height:1.7;margin-top:16px;padding:16px;background:var(--bg);border-radius:14px;border:1px solid var(--line2)}
+.aviso-prof{margin-top:16px;padding:18px 22px;background:var(--bg2);border:1px solid var(--line);border-radius:18px;font-size:12px;color:var(--muted);line-height:1.7;text-align:center}
+.aviso-prof strong{color:var(--tealDark)}
+
+@media(max-width:980px){.hero{grid-template-columns:1fr;gap:22px;min-height:unset}.hero-copy{padding-left:0}.device{max-width:600px;transform:none}.grid-4{grid-template-columns:repeat(2,1fr)}.highlight{grid-template-columns:1fr}.compare{grid-template-columns:1fr}.semaforo{grid-template-columns:repeat(3,1fr)}.plano-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:680px){.page{padding:18px 14px 38px}.brand{margin-bottom:16px}.hero h1{font-size:48px;letter-spacing:-3px}.sticky-nav{justify-content:flex-start;overflow-x:auto;border-radius:20px}.tab{padding:10px 13px}.grid-4,.grid-3,.grid-2,.interpretar-grid{grid-template-columns:1fr}.journey{grid-template-columns:1fr;gap:8px}.arrow{transform:rotate(90deg)}.win{grid-template-columns:48px 1fr}.win b{grid-column:2}.compare{grid-template-columns:1fr}.semaforo{grid-template-columns:repeat(2,1fr)}.plano-grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="bg-mark"></div>
+<main class="page">
+
+  <!-- BRAND -->
+  <header class="brand">
+    <div class="sf-symbol"><span>SF</span></div>
+    <div class="brand-text">
+      <div class="brand-name">Sherley Ferreira</div>
+      <div class="brand-sub">CardioTênis™</div>
+      <div class="brand-tag">Educação Física · Fisiologia do Exercício</div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="kicker"><i></i> Análise de Jogo · Abril 2026</div>
+      <h1>Seu jogo revela<br>mais do que<br><span class="teal">o placar.</span></h1>
+      <p class="sub">Performance, esforço e recuperação analisados com <strong>precisão técnica real.</strong></p>
+      <div class="feature-stack">
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+          <div><div class="feature-title">Análise de FC jogo a jogo</div><div class="feature-text">dados reais, interpretação técnica por sessão</div></div>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+          <div><div class="feature-title">Recuperação pós-esforço</div><div class="feature-text">queda de FC como marcador fisiológico</div></div>
+        </div>
+        <div class="feature">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/></svg></div>
+          <div><div class="feature-title">Conduta baseada em evidências</div><div class="feature-text">recomendações práticas e individualizadas</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="device-wrap">
+      <div class="device">
+        <div class="screen">
+          <div class="screen-head">
+            <div class="screen-user">
+              <div class="user-meta">
+                <small>José Márcio Henrique Pires · 66 anos · 30+ anos de tênis</small>
+                <h2>3 jogos analisados<br>Abril 2026</h2>
+              </div>
+              <div class="status-pill"><span></span>Requer atenção</div>
+            </div>
+            <div class="metric-row">
+              <div class="mini-card"><div class="mini-label">FC Média Torneio</div><div class="mini-val">172</div><div class="mini-sub">bpm · 106% FCmáx</div></div>
+              <div class="mini-card"><div class="mini-label">FC Pico</div><div class="mini-val amber">192</div><div class="mini-sub">bpm registrado</div></div>
+              <div class="mini-card"><div class="mini-label">Zona 5</div><div class="mini-val">91%</div><div class="mini-sub">do tempo no torneio</div></div>
+            </div>
+          </div>
+          <div class="screen-body">
+            <div class="victory">
+              <div class="victory-icon"><svg width="22" height="22" viewBox="0 0 24 24" stroke="white" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+              <div><h3>Padrão de alta carga identificado</h3><p>3 jogos · FC média entre 146–172 bpm · validar com cinta peitoral</p></div>
+            </div>
+            <div class="body-grid">
+              <div class="zone-mini">
+                <h4>Zonas — Torneio 29/abr</h4>
+                <div class="zone-bar">
+                  <div class="zbar"><div class="zbar-fill" style="width:2px;background:#ccc"></div>Z1–Z2: 0%</div>
+                  <div class="zbar"><div class="zbar-fill" style="width:4px;background:#27AE60"></div>Z3: 2%</div>
+                  <div class="zbar"><div class="zbar-fill" style="width:12px;background:#B7791F"></div>Z4: 7%</div>
+                  <div class="zbar"><div class="zbar-fill" style="width:60px;background:#C2413A"></div>Z5: 91%</div>
+                </div>
+              </div>
+              <div class="risk"><h4>Carga interna</h4><div class="risk-big">ALTA</div><p>Validação com cinta peitoral recomendada.</p></div>
+            </div>
+            <div class="recent">
+              <h4>FC média — 3 jogos</h4>
+              <div class="recent-grid">
+                <div class="recent-card"><b style="color:var(--amber)">146</b><span>bpm · 19/abr</span></div>
+                <div class="recent-card"><b style="color:var(--amber)">149</b><span>bpm · 23/abr</span></div>
+                <div class="recent-card"><b style="color:var(--red)">172</b><span>bpm · Torneio</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="hero-bottom">Análise · Ciência · Decisão</div>
+  <div class="hero-line"></div>
+  <div class="tagline">Entenda como seu corpo responde ao tênis. <strong>Jogue melhor com dados.</strong></div>
+
+  <!-- NAV -->
+  <nav class="sticky-nav">
+    <button class="tab active" onclick="showSection('interpretar',this)">Como interpretar</button>
+    <button class="tab" onclick="showSection('resumo',this)">Resumo</button>
+    <button class="tab" onclick="showSection('jogos',this)">Jogos</button>
+    <button class="tab" onclick="showSection('sensor',this)">Sensor &amp; FC</button>
+    <button class="tab" onclick="showSection('condicionamento',this)">Condicionamento</button>
+    <button class="tab" onclick="showSection('recomendacoes',this)">Recomendações</button>
+  </nav>
+
+  <!-- ── COMO INTERPRETAR ─────────────────────────────────────────── -->
+  <section class="section active" id="interpretar">
+    <div class="section-title"><div><h2>Como interpretar este relatório</h2><p>Leia antes de avançar. Leva menos de 2 minutos e torna tudo mais claro.</p></div></div>
+
+    <div class="interpretar-grid">
+      <div class="int-card">
+        <div class="int-num">1</div>
+        <div><h4>O que este relatório analisa</h4><p>Este relatório analisa como o seu corpo respondeu fisiologicamente aos jogos de tênis registrados — com foco em frequência cardíaca, esforço, recuperação e carga interna acumulada por sessão.</p></div>
+      </div>
+      <div class="int-card">
+        <div class="int-num">2</div>
+        <div><h4>Sobre os dados utilizados</h4><p>Os dados são provenientes do sensor do seu relógio (Apple Watch). A qualidade da leitura varia de acordo com o dispositivo, o posicionamento e o tipo de movimento. Cada sessão inclui uma avaliação da confiabilidade do sensor.</p></div>
+      </div>
+      <div class="int-card">
+        <div class="int-num">3</div>
+        <div><h4>Escopo profissional</h4><p>A interpretação contida neste relatório é esportiva e funcional. Ela não substitui avaliação médica, teste ergométrico ou qualquer procedimento clínico. Quando indicado, o relatório recomenda encaminhamento ao médico.</p></div>
+      </div>
+      <div class="int-card">
+        <div class="int-num">4</div>
+        <div><h4>O objetivo central</h4><p>Melhorar a performance no tênis, aprimorar a recuperação entre sessões, controlar a carga de treino e aumentar a segurança e a longevidade no esporte. Os dados são um meio — o fim é você jogar melhor por mais tempo.</p></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="card-label">Como navegar pelas abas</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px">
+        <div style="padding:14px;background:var(--tealSoft);border-radius:16px;border:1px solid rgba(0,124,120,.12)">
+          <div style="font-size:11px;font-weight:800;color:var(--tealDark);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Resumo</div>
+          <p style="font-size:12px;color:var(--muted);line-height:1.5">Visão geral dos 3 jogos com semáforo executivo. Comece aqui se quiser a leitura rápida.</p>
+        </div>
+        <div style="padding:14px;background:var(--amberSoft);border-radius:16px;border:1px solid rgba(183,121,31,.12)">
+          <div style="font-size:11px;font-weight:800;color:var(--amber);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Jogos</div>
+          <p style="font-size:12px;color:var(--muted);line-height:1.5">Análise detalhada de cada sessão: dados, zonas, recuperação e classificação de carga.</p>
+        </div>
+        <div style="padding:14px;background:var(--greenSoft);border-radius:16px;border:1px solid rgba(17,132,91,.12)">
+          <div style="font-size:11px;font-weight:800;color:var(--green);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px">Condicionamento</div>
+          <p style="font-size:12px;color:var(--muted);line-height:1.5">O que os dados revelam sobre sua base aeróbia e o caminho para evoluir no tênis.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="aviso-prof" style="margin-top:16px">
+      <strong>Aviso profissional:</strong> Este relatório foi elaborado por profissional de Educação Física com formação em Fisiologia do Exercício. A interpretação aqui contida é de natureza esportiva e funcional, não constitui ato médico e não substitui avaliação clínica. Quando identificada necessidade de investigação médica, isso é indicado de forma explícita no relatório.
+    </div>
+  </section>
+
+  <!-- ── RESUMO ─────────────────────────────────────────────────── -->
+  <section class="section" id="resumo">
+    <div class="section-title"><div><h2>Resumo executivo</h2><p>Leitura rápida dos 3 jogos com semáforo de avaliação.</p></div></div>
+
+    <!-- SEMÁFORO EXECUTIVO -->
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-label">Semáforo executivo — jogo de torneio · 29/abr</div>
+      <p style="margin:10px 0 16px;font-size:13px;color:var(--muted)">Leitura rápida dos 5 indicadores principais da sessão mais intensa do período.</p>
+      <div class="semaforo">
+        <div class="sem-item amber">
+          <div class="sem-dot"></div>
+          <div class="sem-label">Carga cardiovascular</div>
+          <div class="sem-val">Alta</div>
+        </div>
+        <div class="sem-item amber">
+          <div class="sem-dot"></div>
+          <div class="sem-label">Confiabilidade do sensor</div>
+          <div class="sem-val">Moderada</div>
+        </div>
+        <div class="sem-item amber">
+          <div class="sem-dot"></div>
+          <div class="sem-label">Recuperação pós-jogo</div>
+          <div class="sem-val">Atenção</div>
+        </div>
+        <div class="sem-item amber">
+          <div class="sem-dot"></div>
+          <div class="sem-label">Resposta ao esforço</div>
+          <div class="sem-val">Elevada</div>
+        </div>
+        <div class="sem-item red">
+          <div class="sem-dot"></div>
+          <div class="sem-label">Conduta sugerida</div>
+          <div class="sem-val">Validar + Encaminhar</div>
+        </div>
+      </div>
+      <div class="alert amber"><div class="alert-label">➜ Leitura do semáforo</div><p>O torneio apresentou padrão de carga elevada, com confiabilidade moderada do sensor e recuperação que merece atenção. A conduta indicada é validar os dados com cinta peitoral e, se confirmados, encaminhar para avaliação cardiológica com teste de esforço.</p></div>
+    </div>
+
+    <div class="grid-4">
+      <div class="card"><div class="card-label">FC Média · 19/abr</div><div class="card-value amber">146 bpm</div><p class="card-text">90% da FCmáx estimada (Tanaka). Carga alta, mas com distribuição de zonas mais equilibrada.</p><span class="badge amber">Moderada-Alta</span></div>
+      <div class="card"><div class="card-label">FC Média · 23/abr</div><div class="card-value amber">149 bpm</div><p class="card-text">92% da FCmáx estimada. Zona 5 em 43% do tempo. Carga alta consistente.</p><span class="badge amber">Alta</span></div>
+      <div class="card"><div class="card-label">FC Média · Torneio 29/abr</div><div class="card-value red">172 bpm</div><p class="card-text">106% da FCmáx estimada. 91% em Zona 5. Padrão que requer validação com cinta peitoral.</p><span class="badge red">Alta · Validar</span></div>
+      <div class="card"><div class="card-label">FCmáx estimada (Tanaka)</div><div class="card-value teal">162 bpm</div><p class="card-text">Fórmula mais precisa para adultos: 208 − (0,7 × 66). FC real individualizada somente via teste de esforço.</p><span class="badge teal">Referência</span></div>
+    </div>
+
+    <div class="highlight">
+      <div class="card big-win">
+        <div class="card-label">Achado principal</div>
+        <h3>O torneio mostrou padrão <span>radicalmente diferente</span> dos treinos.</h3>
+        <p>A diferença de 23–26 bpm na FC média entre o torneio e os jogos regulares é maior do que o delta esperado pelo componente adrenérgico competitivo isolado. A ausência total de tempo em Zonas 1 e 2 durante o torneio é incompatível com a fisiologia natural do tênis — que tem pausas a cada ponto, game e set. Isso sugere superestimação parcial pelo sensor, sem excluir carga real elevada.</p>
+        <span class="badge amber">Validação com cinta peitoral — próximo passo</span>
+      </div>
+      <div class="card">
+        <div class="card-label">Recuperação pós-torneio</div>
+        <div class="card-value amber">−36 bpm</div>
+        <p class="card-text">Queda em 2 minutos: razoável. Queda em 1 minuto (−18 bpm): limítrofe. FC imediata de 184 bpm indica encerramento sem desaceleração ativa prévia.</p>
+        <span class="badge amber">Resfriamento ativo obrigatório</span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="card-label">Evolução da FC média — 3 jogos</div>
+      <div class="journey" style="margin-top:18px">
+        <div class="step amber"><b>146 bpm</b><small>19/abr · Dom</small><span>Moderada-Alta</span></div>
+        <div class="arrow">→</div>
+        <div class="step amber"><b>149 bpm</b><small>23/abr · Qui</small><span>Alta</span></div>
+        <div class="arrow">→</div>
+        <div class="step red"><b>172 bpm</b><small>29/abr · Torneio</small><span>Alta · Validar</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── JOGOS ──────────────────────────────────────────────────── -->
+  <section class="section" id="jogos">
+    <div class="section-title"><div><h2>Análise por jogo</h2><p>Dados brutos, distribuição de zonas, interpretação técnica e recuperação de cada sessão.</p></div></div>
+
+    <!-- JOGO 1 -->
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-label">Jogo 1 · domingo, 19 de abril de 2026 · Tocantins</div>
+      <div style="display:flex;align-items:center;gap:14px;margin-top:10px;flex-wrap:wrap">
+        <div class="card-value amber" style="font-size:28px">146 bpm</div>
+        <span class="badge amber">FC Média</span>
+        <span class="badge teal">Pico: 174 bpm</span>
+        <span class="badge green">Duração: 57min 28s</span>
+        <span class="badge">553 kcal ativas</span>
+      </div>
+      <div class="grid-2" style="margin-top:16px">
+        <div>
+          <table class="zone-table">
+            <tr><th>Zona</th><th>Faixa</th><th>Tempo</th><th>% Sessão</th></tr>
+            <tr><td><span class="zone-tag"><span class="zdot" style="background:#3B82F6"></span>Zona 1</span></td><td>&lt; 125 bpm</td><td>02:29</td><td>4,3%</td></tr>
+            <tr><td><span class="zone-tag"><span class="zdot" style="background:#06B6D4"></span>Zona 2</span></td><td>126–134 bpm</td><td>08:45</td><td>15,2%</td></tr>
+            <tr><td><span class="zone-tag"><span class="zdot" style="background:#22C55E"></span>Zona 3</span></td><td>135–143 bpm</td><td>12:10</td><td>21,2%</td></tr>
+            <tr><td><span class="zone-tag"><span class="zdot" style="background:#F59E0B"></span>Zona 4</span></td><td>144–151 bpm</td><td>11:02</td><td>19,2%</td></tr>
+            <tr><td><span class="zone-tag"><span class="zdot" style="background:#EF4444"></span><b>Zona 5</b></span></td><td>152+ bpm</td><td><b>21:20</b></td><td><b>37,1%</b></td></tr>
+          </table>
+        </div>
+        <div>
+          <div class="alert teal"><div class="alert-label">✔ Ponto positivo</div><p>Distribuição de zonas mais heterogênea — presença real nas Zonas 1 a 4. Compatível com a fisiologia intermitente do tênis: esforços intensos intercalados com recuperação parcial (Fernandez et al., 2006).</p></div>
+          <div class="alert amber"><div class="alert-label">➜ Recuperação</div><p>FC imediata: 119 bpm. Leve elevação para 121 bpm em 1 min — pode indicar encerramento após pausa espontânea ou variação do sensor. Este é o jogo com recuperação mais tranquila dos três registros.</p></div>
+        </div>
+      </div>
+      <div class="alert green" style="margin-top:12px"><div class="alert-label">✔ Classificação</div><p><b>Carga: Moderada-Alta · Confiabilidade do sensor: Moderada.</b> Perfil fisiológico mais equilibrado dos três jogos. A distribuição de zonas sugere que o sensor captou a intermitência real da sessão. Menor probabilidade de superestimação significativa.</p></div>
+    </div>
+
+    <!-- JOGO 2 -->
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-label">Jogo 2 · quinta-feira, 23 de abril de 2026 · Ubá</div>
+      <div style="display:flex;align-items:center;gap:14px;margin-top:10px;flex-wrap:wrap">
+        <div class="card-value amber" style="font-size:28px">149 bpm</div>
+        <span class="badge amber">FC Média</span>
+        <span class="badge teal">Pico: 176 bpm</span>
+        <span class="badge green">Duração: 56min 43s</span>
+        <span class="badge">583 kcal ativas</span>
+      </div>
+      <div class="grid-2" style="margin-top:16px">
+        <div>
+          <table class="zone-table">
+            <tr><th>Zona</th><th>Faixa</th><th>Tempo</th><th>% Sessão</th></tr>
+            <tr><td><span class="zone-tag"><span class="zdot" style="background:#3B82F6"></span>Zona 1</span></td><td>&lt; 125 bpm</td><td>04:15</td><td>7,5%</td></tr>
+            <tr><td><span class="zone-tag"><span class="zdot" style="background:#06B6D4"></span>Zona 2</span></td><td>126–134 bpm</td><td>03:34</td><td>6,3%</td></tr>
+            <tr><td><span class="zone-tag"><span class="zdot" style="background:#22C55E"></span>Zona 3</span></td><td>135–143 bpm</td><td>09:58</td><td>17,6%</td></tr>
+            <tr><td><span class="zone-tag"><span class="zdot" style="background:#F59E0B"></span>Zona 4</span></td><td>144–151 bpm</td><td>14:32</td><td>25,6%</td></tr>
+            <tr><td><span class="zone-tag"><span class="zdot" style="background:#EF4444"></span><b>Zona 5</b></span></td><td>152+ bpm</td><td><b>24:15</b></td><td><b>42,8%</b></td></tr>
+          </table>
+        </div>
+        <div>
+          <div class="alert amber"><div class="alert-label">➜ Observação</div><p>Zona 4 em 25,6% e Zona 5 em 42,8%, com tempo real em Zonas 1 e 2. Compatível com fisiologia do tênis. Carga calórica expressiva (583 kcal em 57 min) indica que parte relevante da leitura de FC é real.</p></div>
+          <div class="alert amber"><div class="alert-label">➜ Recuperação — dado parcial</div><p>FC imediata: 156 bpm. Valores de 1 e 2 min não registrados. FC próxima da média durante o jogo ao encerrar indica parada sem desaceleração prévia. Resfriamento ativo obrigatório antes de encerrar a sessão.</p></div>
+        </div>
+      </div>
+      <div class="alert amber" style="margin-top:12px"><div class="alert-label">➜ Classificação</div><p><b>Carga: Alta · Confiabilidade do sensor: Moderada.</b> Segundo jogo com maior carga do período. Dois jogos com padrão semelhante reforçam que a FC real nesse contexto é genuinamente alta.</p></div>
+    </div>
+
+    <!-- JOGO 3 — TORNEIO -->
+    <div class="card" style="border-left:5px solid var(--amber)">
+      <div class="card-label" style="color:var(--amber)">➜ Jogo 3 · quarta-feira, 29 de abril de 2026 · Ubá · TORNEIO</div>
+      <div style="display:flex;align-items:center;gap:14px;margin-top:10px;flex-wrap:wrap">
+        <div class="card-value red" style="font-size:28px">172 bpm</div>
+        <span class="badge red">FC Média · 106% FCmáx est.</span>
+        <span class="badge amber">Pico: 192 bpm</span>
+        <span class="badge green">Duração: 50min 30s</span>
+        <span class="badge">601 kcal ativas</span>
+      </div>
+      <div class="grid-2" style="margin-top:16px">
+        <div>
+          <table class="zone-table">
+            <tr><th>Zona</th><th>Faixa</th><th>Tempo</th><th>% Sessão</th></tr>
+            <tr><td><span class="zone-tag"><span class="zdot" style="background:#3B82F6"></span>Zona 1</span></td><td>&lt; 125 bpm</td><td>00:00</td><td style="color:var(--soft)">0%</td></tr>
+            <tr><td><span class="zone-tag"><span class="zdot" style="background:#06B6D4"></span>Zona 2</span></td><td>126–134 bpm</td><td>00:00</td><td style="color:var(--soft)">0%</td></tr>
+            <tr><td><span class="zone-tag"><span class="zdot" style="background:#22C55E"></span>Zona 3</span></td><td>135–143 bpm</td><td>01:01</td><td>2,0%</td></tr>
+            <tr><td><span class="zone-tag"><span class="zdot" style="background:#F59E0B"></span>Zona 4</span></td><td>144–151 bpm</td><td>03:27</td><td>6,8%</td></tr>
+            <tr><td><span class="zone-tag"><span class="zdot" style="background:#EF4444"></span><b>Zona 5</b></span></td><td>152+ bpm</td><td><b>45:58</b></td><td><b style="color:var(--red)">91%</b></td></tr>
+          </table>
+          <div class="alert amber" style="margin-top:12px"><div class="alert-label">➜ Recuperação pós-torneio</div><p>FC imediata: 184 bpm · 1 min: 166 bpm (−18 bpm) · 2 min: 148 bpm (−36 bpm). Queda em 1 min limítrofe. Encerramento sem desaceleração ativa identificada.</p></div>
+        </div>
+        <div>
+          <div class="alert amber"><div class="alert-label">➜ Padrão a investigar</div><p>91% do tempo em Zona 5 com ausência total em Zonas 1 e 2 é incompatível com a dinâmica natural do tênis, que possui pausas entre pontos, games e sets. Esse padrão levanta suspeita de superestimação parcial pelo sensor óptico — sem excluir carga real elevada.</p></div>
+          <div class="alert teal"><div class="alert-label">➜ Hipótese técnica</div><p>FC real do torneio provavelmente entre <b>155–165 bpm de média</b>, com picos reais de 175–185 bpm. O sensor pode ter superestimado em 10–15 bpm nos períodos de maior movimentação. Ainda assim, carga cardiovascular expressiva para o contexto.</p></div>
+          <div class="alert green"><div class="alert-label">✔ Dado que tranquiliza</div><p>Queda de 36 bpm em 2 min sugere resposta autonômica preservada. Uma carga cardiovascular crítica real tenderia a produzir recuperação mais lenta e menos organizada.</p></div>
+        </div>
+      </div>
+      <div class="alert amber" style="margin-top:12px"><div class="alert-label">➜ Classificação</div><p><b>Carga: Alta (requer validação) · Confiabilidade do sensor: Baixa-Moderada.</b> O jogo de torneio é o que mais requer atenção do conjunto. Não deve ser tratado como padrão habitual sem confirmação por cinta peitoral.</p></div>
+    </div>
+  </section>
+
+  <!-- ── SENSOR & FC ─────────────────────────────────────────────── -->
+  <section class="section" id="sensor">
+    <div class="section-title"><div><h2>Como medir FC no tênis</h2><p>A escolha do dispositivo é uma decisão técnica — não preferência. Entenda o porquê.</p></div></div>
+
+    <div class="card big-win" style="margin-bottom:16px;border-left:5px solid var(--amber)">
+      <div class="card-label" style="color:var(--amber)">Ponto de atenção técnica</div>
+      <h3>Para o tênis, o <span>relógio de punho</span> tem limitações importantes como instrumento de precisão.</h3>
+      <p>O tênis é um dos contextos mais desafiadores para o sensor óptico de punho. Conheça os motivos:</p>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:16px">
+      <div>
+        <div class="win-list">
+          <div class="win">
+            <div class="win-ico amber"><svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11"/><path d="M17.5 6.5l-11 11"/></svg></div>
+            <div><h3>Muito movimento de braço</h3><p>O sensor pode interpretar aceleração do pulso como batimento cardíaco — especialmente em golpes rápidos.</p></div>
+          </div>
+          <div class="win">
+            <div class="win-ico amber"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+            <div><h3>Impacto e vibração da raquete</h3><p>Transmitida do grip ao punho, interfere diretamente no sinal fotopletismográfico.</p></div>
+          </div>
+          <div class="win">
+            <div class="win-ico amber"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+            <div><h3>Tensão muscular no antebraço</h3><p>Altera o fluxo sanguíneo superficial no punho, distorcendo a leitura óptica do sensor.</p></div>
+          </div>
+          <div class="win">
+            <div class="win-ico amber"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M3 12h18"/></svg></div>
+            <div><h3>Micro deslocamento do relógio</h3><p>Cada saque, voleio e smash pode mover levemente a pulseira, afastando o sensor da pele.</p></div>
+          </div>
+          <div class="win">
+            <div class="win-ico"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+            <div><h3>Suor e resposta vascular</h3><p>Suor altera a interface sensor-pele. O esforço intenso causa vasoconstrição periférica, reduzindo a qualidade do sinal.</p></div>
+          </div>
+          <div class="win">
+            <div class="win-ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></div>
+            <div><h3>Mudanças rápidas de FC</h3><p>O tênis tem picos e quedas abruptas ponto a ponto. Sensores ópticos de punho têm latência maior para acompanhar essas variações.</p></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="alert amber" style="margin-bottom:16px"><div class="alert-label">➜ O que a evidência mostra</div><p>Sensores ópticos de punho apresentam discrepâncias médias de <b>5–20 bpm</b> em exercícios de alta intensidade com movimentos de braço, podendo chegar a <b>30–40 bpm em picos de interferência</b> (Gillinov et al., 2017; Stahl et al., 2016). São dispositivos práticos, mas com limitações de precisão em contextos como o tênis — especialmente quando a leitura impacta decisões de treino.</p></div>
+
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-label" style="color:var(--green)">✔ Melhor opção — padrão de precisão</div>
+          <div class="card-value green" style="font-size:22px;margin-top:8px">Cinta Peitoral</div>
+          <p class="card-text">Capta sinal elétrico (similar ao ECG), não óptico. Concordância com ECG superior a 99% mesmo em alta intensidade (Gillinov et al., 2017).</p>
+          <div class="chips" style="margin-top:12px">
+            <span class="chip">Polar H10</span>
+            <span class="chip">Garmin HRM-Pro</span>
+            <span class="chip">Wahoo TICKR X</span>
+          </div>
+          <div class="alert green" style="margin-top:8px"><div class="alert-label">✔ O que a cinta melhora</div><p>Elimina leituras falsamente elevadas · Resposta mais rápida em mudanças de FC · Leitura confiável durante golpes · Comparação confiável entre jogos</p></div>
+        </div>
+
+        <div class="card">
+          <div class="card-label" style="color:var(--teal)">➜ Segunda opção — alternativa ao punho</div>
+          <div class="card-value teal" style="font-size:18px;margin-top:8px">Sensor no Braço/Antebraço</div>
+          <p class="card-text">Posicionado no músculo do antebraço (não no punho), costuma apresentar desempenho superior ao relógio de pulso no tênis — menos suscetível ao impacto da raquete e ao movimento da pulseira.</p>
+          <div class="alert teal" style="margin-top:10px"><div class="alert-label">➜ Limitação</div><p>Não iguala a precisão da cinta peitoral em variações rápidas de FC, mas é claramente superior ao punho no contexto do tênis.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">Comparativo de dispositivos para o tênis</div>
+      <table class="dev-table" style="margin-top:16px">
+        <tr><th>Dispositivo</th><th>Precisão no esporte</th><th>Adequado para tênis</th><th>Observação</th></tr>
+        <tr><td>Apple Watch (punho)</td><td>Moderada–Baixa em alta intensidade</td><td style="color:var(--amber);font-weight:800">Com limitações</td><td>Sofre interferência de movimento no tênis</td></tr>
+        <tr class="best"><td><b>Polar H10 (cinta peitoral)</b></td><td><b>Muito Alta (&gt;99% vs ECG)</b></td><td style="color:var(--green);font-weight:800">✔ Referência portátil</td><td>Melhor opção para validação em campo</td></tr>
+        <tr><td>Garmin HRM-Pro (cinta)</td><td>Muito Alta</td><td style="color:var(--green);font-weight:800">✔ Sim</td><td>Alternativa ao Polar H10</td></tr>
+        <tr><td>Wahoo TICKR X (cinta)</td><td>Alta</td><td style="color:var(--green);font-weight:800">✔ Sim</td><td>Boa relação custo-benefício</td></tr>
+        <tr><td>Sensor de braço/antebraço</td><td>Alta em intensidade moderada</td><td style="color:var(--teal);font-weight:800">Moderado</td><td>Segunda opção se não tolerar cinta</td></tr>
+        <tr><td>Ergoespirometria (CPET)</td><td>Referência clínica</td><td>Não aplicável ao campo</td><td>Ideal para definir zonas e FCmáx individual</td></tr>
+      </table>
+      <div class="alert green" style="margin-top:16px"><div class="alert-label">✔ Dica prática</div><p><b>Polar H10 acoplada ao Apple Watch via Bluetooth.</b> O Apple Watch aceita dados de FC de cintas externas e os registra normalmente. Você mantém a interface do relógio com a precisão da cinta. Custo aproximado: R$ 350–500.</p></div>
+    </div>
+  </section>
+
+  <!-- ── CONDICIONAMENTO ───────────────────────────────────────── -->
+  <section class="section" id="condicionamento">
+    <div class="section-title"><div><h2>Condicionamento físico</h2><p>O que os dados dos seus jogos revelam sobre sua capacidade aeróbia — e o caminho para evoluir.</p></div></div>
+
+    <div class="alert teal" style="margin-bottom:16px"><div class="alert-label">➜ Como lemos seu condicionamento pelos dados do jogo</div><p>Sem um teste laboratorial, os dados de FC dos jogos funcionam como um espelho fisiológico. FC média elevada, pouco tempo em zonas mais baixas e recuperação mais lenta são sinais do estado aeróbio atual. Com dados adicionais simples, a análise fica mais individualizada — veja ao final desta aba o que você pode registrar.</p></div>
+
+    <div class="grid-3" style="margin-bottom:16px">
+      <div class="card"><div class="card-label">Base aeróbia atual</div><div class="card-value amber">A desenvolver</div><p class="card-text">FC média entre 146–172 bpm nos 3 jogos indica que o organismo opera próximo ao teto cardiovascular durante boa parte das sessões. Com base aeróbia mais sólida, a mesma intensidade de jogo seria sustentada com FC menor.</p><span class="badge amber">Espaço real de melhora</span></div>
+      <div class="card"><div class="card-label">Eficiência cardíaca</div><div class="card-value teal">A mensurar</div><p class="card-text">Eficiência real = mesma performance com FC progressivamente menor ao longo das semanas. Para isso, é necessário registrar a PSE (percepção subjetiva de esforço) em cada jogo e comparar com a FC correspondente.</p><span class="badge teal">Dado a coletar: PSE</span></div>
+      <div class="card"><div class="card-label">Recuperação autonômica</div><div class="card-value green">Razoável</div><p class="card-text">Queda de 36 bpm em 2 min pós-torneio indica que o sistema cardiovascular responde bem. Isso é ponto de partida positivo — com treino de base, essa recuperação melhora de forma mensurável em 6–8 semanas.</p><span class="badge green">Ponto de partida positivo</span></div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-label">O que os jogos revelam sobre seu condicionamento</div>
+      <div class="win-list" style="margin-top:16px">
+        <div class="win">
+          <div class="win-ico amber"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+          <div><h3>FC média alta = base aeróbia com espaço para crescer</h3><p>Quanto mais desenvolvida a base aeróbia (VO2max), menor a FC para a mesma intensidade de jogo. FC média de 146–172 bpm em sessões de ~57 min indica margem real de evolução no condicionamento aeróbio de base.</p></div>
+          <b class="amber">Sinal</b>
+        </div>
+        <div class="win">
+          <div class="win-ico amber"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <div><h3>O tênis consome a base aeróbia — mas não necessariamente a constrói</h3><p>Nos jogos de treino, as Zonas 1 e 2 somaram menos de 8 minutos em ~57 min. Jogar tênis com alta intensidade recruta e consome capacidade aeróbia, mas não é o estímulo ideal para desenvolvê-la. Treino complementar em Z2 preenche essa lacuna.</p></div>
+          <b class="amber">Lacuna</b>
+        </div>
+        <div class="win">
+          <div class="win-ico green"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></div>
+          <div><h3>Recuperação em 2 min razoável = base não está em estado crítico</h3><p>A queda de 36 bpm em 2 min pós-torneio indica que o sistema ainda responde bem. Com treino de base, essa recuperação melhora de forma concreta e mensurável.</p></div>
+          <b class="green">Positivo</b>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-label">Zonas de treino sugeridas — referência provisória</div>
+      <p class="card-text" style="margin:10px 0 16px">Baseadas na FCmáx estimada pela fórmula de Tanaka (162 bpm). <b>Referência provisória.</b> Após teste de esforço individualizado, as zonas serão calculadas com base na FCmáx real.</p>
+      <table class="zone-table">
+        <tr><th>Zona</th><th>FC Alvo</th><th>Objetivo</th><th>Aplicação no tênis</th></tr>
+        <tr><td><span class="zone-tag"><span class="zdot" style="background:#3B82F6"></span>Z1 — Recuperação</span></td><td>&lt; 113 bpm</td><td>Recuperação ativa</td><td>Caminhada pós-jogo, dias de folga ativa</td></tr>
+        <tr><td><span class="zone-tag"><span class="zdot" style="background:#22C55E"></span><b>Z2 — Base aeróbia</b></span></td><td>113–130 bpm</td><td><b>Construção da base aeróbia — prioritária</b></td><td>Treino complementar fora da quadra (corrida leve, bike, natação)</td></tr>
+        <tr><td><span class="zone-tag"><span class="zdot" style="background:#F59E0B"></span>Z3 — Aeróbio moderado</span></td><td>130–138 bpm</td><td>Resistência aeróbia específica</td><td>Rallys longos controlados, treino técnico de longa duração</td></tr>
+        <tr><td><span class="zone-tag"><span class="zdot" style="background:#F97316"></span>Z4 — Limiar</span></td><td>138–146 bpm</td><td>Tolerância ao esforço intenso</td><td>Treino tático competitivo, games treinados</td></tr>
+        <tr><td><span class="zone-tag"><span class="zdot" style="background:#EF4444"></span>Z5 — Alta intensidade</span></td><td>&gt; 146 bpm</td><td>Pico de performance — usar com critério</td><td>Jogos, torneios, treinos competitivos</td></tr>
+      </table>
+      <div class="alert teal" style="margin-top:12px"><div class="alert-label">✔ O que isso significa na prática</div><p>O tênis já coloca você em Z4–Z5 de forma natural. O que <b>falta</b> é trabalho deliberado em Z2 fora da quadra — que é o que vai fazer sua FC nos jogos cair progressivamente e sua recuperação entre sessões melhorar.</p></div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-label">Estrutura semanal sugerida</div>
+      <p class="card-text" style="margin:10px 0 16px">Baseada nos padrões de FC observados. Ajuste fino após teste de esforço e conforme disponibilidade.</p>
+      <div class="compare" style="grid-template-columns:repeat(4,1fr)">
+        <div class="compare-card teal"><h3>Tênis competitivo</h3><div class="comp-row"><span>Frequência</span><b>1–2x/semana</b></div><div class="comp-row"><span>Zona predominante</span><b>Z4–Z5</b></div><div class="comp-row"><span>Duração</span><b>45–75 min</b></div><div class="comp-row"><span>Resfriamento</span><b>Obrigatório</b></div></div>
+        <div class="compare-card green"><h3>Aeróbio Z2 ★</h3><div class="comp-row"><span>Frequência</span><b>1–2x/semana</b></div><div class="comp-row"><span>Zona alvo</span><b>Z2 (113–130)</b></div><div class="comp-row"><span>Duração</span><b>30–50 min</b></div><div class="comp-row"><span>Modalidade</span><b>Corrida/bike/natação</b></div></div>
+        <div class="compare-card amber"><h3>Força</h3><div class="comp-row"><span>Frequência</span><b>2x/semana</b></div><div class="comp-row"><span>Foco</span><b>MMII + Core</b></div><div class="comp-row"><span>Duração</span><b>40–50 min</b></div><div class="comp-row"><span>Intensidade</span><b>Moderada</b></div></div>
+        <div class="compare-card" style="border-color:var(--line)"><h3 style="color:var(--teal)">Mobilidade</h3><div class="comp-row"><span>Frequência</span><b>1x/semana</b></div><div class="comp-row"><span>Foco</span><b>Ombros, quadril, coluna</b></div><div class="comp-row"><span>Duração</span><b>30–40 min</b></div><div class="comp-row"><span>Intensidade</span><b>Baixa</b></div></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px">
+      <div class="card-label">Metas de evolução — parâmetros comparativos</div>
+      <p class="card-text" style="margin:10px 0 16px">Metas baseadas em comparação entre sessões similares — mesmo adversário, mesma intensidade percebida. Variáveis como adversário, clima, tipo de jogo e sensor influenciam os valores absolutos.</p>
+      <div class="journey" style="margin-top:18px">
+        <div class="step amber"><b>Hoje</b><small>FC média ~149 bpm nos treinos</small><span>Referência</span></div>
+        <div class="arrow">→</div>
+        <div class="step teal"><b>4 semanas</b><small>Queda de FC em 1 min &gt; 22 bpm</small><span>Progresso</span></div>
+        <div class="arrow">→</div>
+        <div class="step green"><b>8 semanas</b><small>FC menor em jogos comparáveis</small><span>Evolução</span></div>
+      </div>
+      <div class="alert green" style="margin-top:16px"><div class="alert-label">✔ Como identificar melhora real</div><p>Mesmo jogo, mesmo adversário, mesma intensidade percebida (PSE) — mas FC menor. Esse é o sinal concreto de que o condicionamento aeróbio está evoluindo. Por isso o registro da PSE em cada jogo é fundamental para acompanhar a progressão.</p></div>
+    </div>
+
+    <div class="card" style="border-left:5px solid var(--teal)">
+      <div class="card-label" style="color:var(--teal)">Dados adicionais que aprofundam a análise</div>
+      <h3 style="margin-top:10px;font-size:18px;font-weight:800">Com mais informações, a interpretação fica muito mais precisa.</h3>
+      <p class="card-text" style="margin-top:8px">Esta análise foi construída com os dados do relógio. Com os registros abaixo, é possível individualizar zonas, calcular eficiência cardíaca real e acompanhar a evolução semana a semana.</p>
+      <div class="win-list" style="margin-top:16px">
+        <div class="win"><div class="win-ico"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><h3>PSE ao final de cada jogo (0–10)</h3><p>Permite calcular eficiência cardíaca — FC por unidade de esforço percebido. O marcador mais simples de evolução do condicionamento ao longo do tempo.</p></div><b>Fácil</b></div>
+        <div class="win"><div class="win-ico"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/><path d="M12 8v4l3 3"/></svg></div><div><h3>FC de repouso pela manhã</h3><p>Registrada ao acordar, antes de levantar. Marcador de recuperação e condicionamento aeróbio. Queda progressiva ao longo das semanas é sinal de evolução real.</p></div><b>Fácil</b></div>
+        <div class="win"><div class="win-ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></div><div><h3>Teste de esforço individualizado</h3><p>Entrega FCmáx real, limiares ventilatórios e zonas individualizadas. Com esse dado, a prescrição sai do estimado e entra no preciso. Recomendado antes de continuar em torneios.</p></div><b>Alta precisão</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── RECOMENDAÇÕES ──────────────────────────────────────────── -->
+  <section class="section" id="recomendacoes">
+    <div class="section-title"><div><h2>Recomendações</h2><p>Conduta prática, na ordem de prioridade, com base científica.</p></div></div>
+
+    <div class="win-list">
+      <div class="win">
+        <div class="win-ico amber"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></div>
+        <div><h3>1. Validar os dados com cinta peitoral</h3><p>Nos próximos 3–5 jogos, usar Polar H10 simultaneamente ao Apple Watch. Comparar FC média, pico e distribuição de zonas no mesmo jogo. Sem essa validação, qualquer ajuste fino de prescrição baseado nas zonas do relógio tem limitação estrutural.</p></div>
+        <b class="amber">Prioritário</b>
+      </div>
+      <div class="win">
+        <div class="win-ico amber"><svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <div><h3>2. Avaliação cardiológica com teste de esforço</h3><p>Indicada para qualquer praticante que sustenta FC expressivamente alta por longos períodos. Ideal: Ergoespirometria (CPET) — entrega FCmáx real, limiares ventilatórios e resposta ao esforço. Mínimo: ergométrico com ECG (Arena et al., 2008; Myers et al., 2007). Recomendado antes do próximo torneio.</p></div>
+        <b class="amber">Antes do próximo torneio</b>
+      </div>
+      <div class="win">
+        <div class="win-ico"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></div>
+        <div><h3>3. Individualizar as zonas de treino</h3><p>As zonas automáticas do Apple Watch são baseadas em estimativas populacionais genéricas. Após o teste de esforço, recalcular as zonas com base na FCmáx real. Até lá, usar as zonas atuais como referência relativa, não como verdade absoluta.</p></div>
+        <b>Após o teste</b>
+      </div>
+      <div class="win">
+        <div class="win-ico green"><svg viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M3 12h18"/></svg></div>
+        <div><h3>4. Resfriamento ativo ao final de cada sessão</h3><p>Em 2 dos 3 jogos, a FC imediata ao encerrar foi de 156–184 bpm. A interrupção abrupta do esforço intenso pode gerar instabilidade hemodinâmica transitória (Thompson et al., 2007). Meta: 5–8 min de caminhada ativa + alongamento suave, com FC abaixo de 120 bpm antes de parar completamente.</p></div>
+        <b class="green">A partir de agora</b>
+      </div>
+      <div class="win">
+        <div class="win-ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+        <div><h3>5. Estruturar a semana de treino</h3><p>O tênis já fornece estímulo de alta intensidade (Z4–Z5). O que falta é trabalho deliberado em Z2 para construir base aeróbia, mais 2 sessões de força (MMII + core) e 1 sessão de mobilidade. Reduzir torneios consecutivos sem recuperação adequada entre eles.</p></div>
+        <b>Periodização</b>
+      </div>
+      <div class="win">
+        <div class="win-ico"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <div><h3>6. Registrar variáveis por jogo</h3><p>FC média e pico · Tempo em Z5 · Queda de FC em 1 e 2 min · PSE 0–10 · Temperatura e horário · Qualidade do sono · Hidratação · Cafeína pré-jogo · FC de repouso na manhã seguinte.</p></div>
+        <b>Monitoramento</b>
+      </div>
+    </div>
+
+    <!-- PLANO DE AÇÃO -->
+    <div class="card" style="margin-top:20px">
+      <div class="card-label">Plano de ação — próximos 7 dias</div>
+      <p class="card-text" style="margin:10px 0 16px">O que fazer após uma sessão de alta carga como o torneio registrado.</p>
+      <div class="plano-grid">
+        <div class="plano-dia hoje">
+          <div class="dia-num">Hoje</div>
+          <div class="dia-label">D0</div>
+          <div class="dia-acao">Hidratação · Repouso · Alimentação adequada</div>
+        </div>
+        <div class="plano-dia">
+          <div class="dia-num">24h</div>
+          <div class="dia-label" style="color:var(--teal)">D1</div>
+          <div class="dia-acao">Mobilidade suave · Sono prioritário · Sem carga intensa</div>
+        </div>
+        <div class="plano-dia">
+          <div class="dia-num">48h</div>
+          <div class="dia-label" style="color:var(--green)">D2</div>
+          <div class="dia-acao">Aeróbio leve Z2 · 25–30 min · Caminhada ou bike</div>
+        </div>
+        <div class="plano-dia">
+          <div class="dia-num">72h</div>
+          <div class="dia-label" style="color:var(--amber)">D3</div>
+          <div class="dia-acao">Força moderada · MMII + Core · 40 min</div>
+        </div>
+        <div class="plano-dia">
+          <div class="dia-num">4–5 dias</div>
+          <div class="dia-label" style="color:var(--teal)">D4–5</div>
+          <div class="dia-acao">Treino técnico no tênis · Intensidade controlada</div>
+        </div>
+        <div class="plano-dia">
+          <div class="dia-num">6–7 dias</div>
+          <div class="dia-label" style="color:var(--amber)">D6–7</div>
+          <div class="dia-acao">Jogo com cinta peitoral · Registrar PSE e FC de recuperação</div>
+        </div>
+        <div class="plano-dia">
+          <div class="dia-num">Próximo jogo</div>
+          <div class="dia-label" style="color:var(--mag)">★</div>
+          <div class="dia-acao">Cinta peitoral + Apple Watch · PSE ao final · Resfriamento ativo obrigatório</div>
+        </div>
+      </div>
+      <div class="alert green" style="margin-top:16px"><div class="alert-label">✔ Objetivo do plano</div><p>Garantir recuperação adequada após sessão de alta carga, manter consistência de treino e preparar o próximo jogo com monitoramento mais preciso. A progressão deve ser individual — ajuste conforme sensação subjetiva e FC de repouso matinal.</p></div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="card-label">Referências científicas</div>
+      <div class="refs">Tanaka H et al. (2001) Age-predicted maximal heart rate revisited. <i>J Am Coll Cardiol.</i> · Cole CR et al. (1999) Heart-rate recovery immediately after exercise as a predictor of mortality. <i>N Engl J Med.</i> · Myers J et al. (2007) Exercise testing and cardiovascular risk. <i>JACC.</i> · Fernandez J et al. (2006) Physiological demands of tennis. <i>BJSM.</i> · Gillinov S et al. (2017) Variable Accuracy of Wearable Heart Rate Monitors during Aerobic Exercise. <i>Med Sci Sports Exerc.</i> · Stahl SE et al. (2016) Heart rate monitoring in elite athletes. <i>Int J Sports Med.</i> · Arena R et al. (2008) Assessment of functional capacity in clinical and research settings. <i>Circulation.</i> · Thompson PD et al. (2007) Exercise and acute cardiovascular events. <i>Circulation.</i> · Robergs RA & Landwehr R (2002) The surprising history of the HRmax equation. <i>JEPonline.</i> · van Hooren B et al. (2020) Validity of wrist-worn photoplethysmography devices. <i>Int J Sports Physiol Perform.</i></div>
+    </div>
+
+    <div class="aviso-prof">
+      <strong>Aviso profissional:</strong> As recomendações contidas neste relatório são de natureza esportiva e funcional, elaboradas por profissional de Educação Física com formação em Fisiologia do Exercício. Não constituem ato médico e não substituem avaliação clínica. A indicação de consulta médica, quando presente, deve ser seguida antes da retomada de atividades competitivas de alta intensidade.
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-line"></div>
+    <p><b>Sherley Ferreira</b> · CardioTênis™</p>
+    <p>Educação Física · Fisiologia do Exercício</p>
+    <p style="margin-top:8px"><small>Documento elaborado para uso exclusivo do atleta · Abril 2026 · Ubá, Minas Gerais</small></p>
+  </footer>
+
+</main>
+<script>
+function showSection(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  const nav=document.querySelector('.sticky-nav');
+  const y=nav.getBoundingClientRect().top+window.scrollY-12;
+  window.scrollTo({top:y,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
